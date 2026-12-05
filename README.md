@@ -15,8 +15,8 @@ Every release is one archive, one checksum file, and one manifest of measured fa
 from the [Releases](../../releases) page, or:
 
 ```bash
-curl -LO https://github.com/bdjones0545/elixir-releases/releases/download/v0.2.0-alpha/elixir-v0.2.0-alpha.tar.gz
-curl -LO https://github.com/bdjones0545/elixir-releases/releases/download/v0.2.0-alpha/elixir-v0.2.0-alpha.tar.gz.sha256
+curl -LO https://github.com/bdjones0545/elixir-releases/releases/download/v0.4.0-alpha/elixir-v0.4.0-alpha.tar.gz
+curl -LO https://github.com/bdjones0545/elixir-releases/releases/download/v0.4.0-alpha/elixir-v0.4.0-alpha.tar.gz.sha256
 ```
 
 ## Verify before you install
@@ -25,10 +25,10 @@ Always check the checksum before extracting. Refuse to install on any mismatch.
 
 ```bash
 # Linux
-sha256sum -c elixir-v0.2.0-alpha.tar.gz.sha256
+sha256sum -c elixir-v0.4.0-alpha.tar.gz.sha256
 
 # macOS
-shasum -a 256 -c elixir-v0.2.0-alpha.tar.gz.sha256
+shasum -a 256 -c elixir-v0.4.0-alpha.tar.gz.sha256
 ```
 
 **What this does and does not prove.** SHA-256 verifies the archive's *integrity* against the
@@ -40,8 +40,8 @@ checksum as protection against a damaged or substituted download, not as proof o
 ## Install
 
 ```bash
-tar -xzf elixir-v0.2.0-alpha.tar.gz
-cd elixir-v0.2.0-alpha
+tar -xzf elixir-v0.4.0-alpha.tar.gz
+cd elixir-v0.4.0-alpha
 npm ci
 npm run bootstrap
 npm run doctor
@@ -80,4 +80,9 @@ certified artifact produce the same SHA-256.
 
 ## Licence
 
-Apache-2.0. © 2026 Bryan Jones. The licence text ships inside every archive.
+From v0.4.0-alpha, Elixir is licensed under the [Fair Core License, Version 1.0, ALv2 Future
+License](https://fcl.dev) (FCL-1.0-ALv2), © 2026 Efficiency Strength Training, LLC. Two years after a
+release ships, that release is also available under Apache 2.0.
+
+v0.2.0-alpha through v0.3.3-alpha were released under Apache-2.0 (© 2026 Bryan Jones) and stay
+that way. Each archive ships its own licence text.
