@@ -1,22 +1,29 @@
-# Elixir — release artifacts
+# Elixir
 
-**Elixir is a governed recovery layer for AI agents.** Observe → Diagnose → Repair/Refuse →
-Verify → Recover.
+Elixir runs on your machine. When an AI agent fails, Elixir diagnoses the incident, checks which repairs you allow and verifies the result. If it cannot verify a repair, it reports why.
 
-This repository contains **only published release artifacts**. There is no source code here, and
-that is deliberate: what you install is the artifact Elixir packages, tests and validates — not
-the working tree it was built from. Elixir is developed in a private repository.
+[Try a test incident](https://agentdoctormd.com/install?utm_source=github&utm_medium=readme&utm_campaign=elixir-releases) · [Download v0.4.2-alpha](https://github.com/bdjones0545/elixir-releases/releases/tag/v0.4.2-alpha) · [Compare plans](https://agentdoctormd.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=elixir-releases)
 
-Product site: **https://agentdoctormd.com**
+## Which plan fits?
+
+| Plan | Protected agents | Monthly price | What you can do |
+| --- | ---: | ---: | --- |
+| Developer | 1 | Free | Review evidence and recover an agent manually |
+| Pro | 5 | $49 | Automate recovery and review incident history |
+| Team | 25 | $199 | Share monitoring and set recovery policies |
+| Business | 100 | $749 | Require approvals and keep audit trails |
+
+You supply your own model credentials and pay your provider directly. This is an alpha release. Start on an isolated machine.
 
 ## Download
 
-Every release is one archive, one checksum file, and one manifest of measured facts. Get them
-from the [Releases](../../releases) page, or:
+This repository holds release archives, checksums and manifests. We develop Elixir in a private repository. Each download includes the license for that version.
+
+You need Node.js 20 or later. On Linux or macOS, download the archive and its checksum together.
 
 ```bash
-curl -LO https://github.com/bdjones0545/elixir-releases/releases/download/v0.4.0-alpha/elixir-v0.4.0-alpha.tar.gz
-curl -LO https://github.com/bdjones0545/elixir-releases/releases/download/v0.4.0-alpha/elixir-v0.4.0-alpha.tar.gz.sha256
+curl -LO https://github.com/bdjones0545/elixir-releases/releases/download/v0.4.2-alpha/elixir-v0.4.2-alpha.tar.gz
+curl -LO https://github.com/bdjones0545/elixir-releases/releases/download/v0.4.2-alpha/elixir-v0.4.2-alpha.tar.gz.sha256
 ```
 
 ## Verify before you install
@@ -25,10 +32,10 @@ Always check the checksum before extracting. Refuse to install on any mismatch.
 
 ```bash
 # Linux
-sha256sum -c elixir-v0.4.0-alpha.tar.gz.sha256
+sha256sum -c elixir-v0.4.2-alpha.tar.gz.sha256
 
 # macOS
-shasum -a 256 -c elixir-v0.4.0-alpha.tar.gz.sha256
+shasum -a 256 -c elixir-v0.4.2-alpha.tar.gz.sha256
 ```
 
 **What this does and does not prove.** SHA-256 verifies the archive's *integrity* against the
@@ -40,8 +47,8 @@ checksum as protection against a damaged or substituted download, not as proof o
 ## Install
 
 ```bash
-tar -xzf elixir-v0.4.0-alpha.tar.gz
-cd elixir-v0.4.0-alpha
+tar -xzf elixir-v0.4.2-alpha.tar.gz
+cd elixir-v0.4.2-alpha
 npm ci
 npm run bootstrap
 npm run doctor
@@ -52,15 +59,14 @@ reports what this install still needs from a person and changes nothing on its o
 you what is working.
 
 **`INERT` does not mean broken.** It means working as designed and waiting on a decision only a
-person can make. A fresh install issues no production authority, registers no agents and protects
-none — every one of those is something an operator chooses.
+person can make. A fresh install starts without any registered agents or production permissions. Follow the [installation guide](https://agentdoctormd.com/install) to enroll a test agent and submit a synthetic incident.
 
 Requires **Node.js ≥ 20**. No GitHub account, no repository access and no source checkout are
 needed at any point.
 
 ## What is in the archive
 
-The certified artifact, and nothing else. The packaging build runs the shipped test suite **and**
+The packaging build runs the shipped test suite and
 the shipped validator *inside the package* and deletes its own output if either fails, so "the
 thing that was tested" and "the thing you install" are the same bytes. The archive is a verbatim
 copy of that output — no files are re-selected after validation.
