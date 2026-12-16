@@ -1,8 +1,10 @@
 # Elixir
 
-Elixir runs on your machine. When an AI agent fails, Elixir diagnoses the incident, checks which repairs you allow and verifies the result. If it cannot verify a repair, it reports why.
+Elixir v0.6.0 adds a [read-only fleet console](#monitor-workforcio-and-hermes) for Workforcio and Hermes. Check gateway status, review scheduled jobs and open an agent’s recent alerts from your own machine.
 
-[Try a test incident](https://agentdoctormd.com/install?utm_source=github&utm_medium=readme&utm_campaign=elixir-releases) · [Download v0.4.2-alpha](https://github.com/bdjones0545/elixir-releases/releases/tag/v0.4.2-alpha) · [Compare plans](https://agentdoctormd.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=elixir-releases)
+When an agent fails, Elixir’s recovery tools diagnose the incident, check which repairs you allow and verify the result. Fleet mode cannot approve changes or run repairs.
+
+[Try a test incident](https://agentdoctormd.com/install?utm_source=github&utm_medium=readme&utm_campaign=elixir-releases) · [Download v0.6.0](https://github.com/bdjones0545/elixir-releases/releases/tag/v0.6.0) · [Compare plans](https://agentdoctormd.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=elixir-releases)
 
 ## Which plan fits?
 
@@ -13,7 +15,7 @@ Elixir runs on your machine. When an AI agent fails, Elixir diagnoses the incide
 | Team | 25 | $199 | Share monitoring and set recovery policies |
 | Business | 100 | $749 | Require approvals and keep audit trails |
 
-You supply your own model credentials and pay your provider directly. This is an alpha release. Start on an isolated machine.
+You supply your own model credentials and pay your provider directly. Elixir v0.6.0 is a prerelease. Start on an isolated machine.
 
 ## Download
 
@@ -22,35 +24,36 @@ This repository holds release archives, checksums and manifests. We develop Elix
 You need Node.js 20 or later. On Linux or macOS, download the archive and its checksum together.
 
 ```bash
-curl -LO https://github.com/bdjones0545/elixir-releases/releases/download/v0.4.2-alpha/elixir-v0.4.2-alpha.tar.gz
-curl -LO https://github.com/bdjones0545/elixir-releases/releases/download/v0.4.2-alpha/elixir-v0.4.2-alpha.tar.gz.sha256
+curl -fSLO https://github.com/bdjones0545/elixir-releases/releases/download/v0.6.0/elixir-v0.6.0.tar.gz
+curl -fSLO https://github.com/bdjones0545/elixir-releases/releases/download/v0.6.0/elixir-v0.6.0.tar.gz.sha256
 ```
 
 ## Verify before you install
 
-To check the Node.js requirement, archive size and checksum together, download the [matching manifest](https://github.com/bdjones0545/elixir-releases/releases/download/v0.4.2-alpha/elixir-v0.4.2-alpha.manifest.json) and use the [Elixir checker](https://github.com/bdjones0545/elixir-check). The checker is a separate Apache 2.0 tool. You can also verify the checksum with the commands below.
-
-Always check the checksum before extracting. Refuse to install on any mismatch.
+Check the archive before extracting it. Stop if verification fails.
 
 ```bash
 # Linux
-sha256sum -c elixir-v0.4.2-alpha.tar.gz.sha256
+sha256sum -c elixir-v0.6.0.tar.gz.sha256
 
 # macOS
-shasum -a 256 -c elixir-v0.4.2-alpha.tar.gz.sha256
+shasum -a 256 -c elixir-v0.6.0.tar.gz.sha256
 ```
 
-**What this does and does not prove.** SHA-256 verifies the archive's *integrity* against the
-checksum you downloaded — that the file was not truncated, corrupted or altered in transit. It
-does **not** by itself establish publisher identity: an attacker who could replace the archive
-could replace the checksum beside it. There is no detached signature for this release. Treat the
-checksum as protection against a damaged or substituted download, not as proof of origin.
+The optional [Elixir checker](https://github.com/bdjones0545/elixir-check) compares the archive name, file size and SHA-256 digest with the release manifest. It also checks your Node.js version. The checker runs locally and has its own Apache 2.0 license.
+
+```bash
+curl -fSLO https://github.com/bdjones0545/elixir-releases/releases/download/v0.6.0/elixir-v0.6.0.manifest.json
+npx --yes elixir-check@0.1.1 elixir-v0.6.0.tar.gz elixir-v0.6.0.manifest.json
+```
+
+A matching checksum confirms that the download agrees with the published digest. Anyone who could replace both files could also change the digest. This release has no detached signature to establish publisher identity.
 
 ## Install
 
 ```bash
-tar -xzf elixir-v0.4.2-alpha.tar.gz
-cd elixir-v0.4.2-alpha
+tar -xzf elixir-v0.6.0.tar.gz
+cd elixir-v0.6.0
 npm ci
 npm run bootstrap
 npm run doctor
@@ -60,11 +63,23 @@ npm run doctor
 reports what this install still needs from a person and changes nothing on its own. `doctor` tells
 you what is working.
 
-**`INERT` does not mean broken.** It means working as designed and waiting on a decision only a
-person can make. A fresh install starts without any registered agents or production permissions. Follow the [installation guide](https://agentdoctormd.com/install) to enroll a test agent and submit a synthetic incident.
+`INERT` means Elixir is waiting for a decision from you. A fresh install starts without registered agents or production permissions. To explore a sample incident, run `npm run console -- --demo` and open [practice mode](http://127.0.0.1:8791) on the same computer. Use fictional data. Press Ctrl+C to stop the demo.
 
-Requires **Node.js ≥ 20**. No GitHub account, no repository access and no source checkout are
-needed at any point.
+## Monitor Workforcio and Hermes
+
+Use a Mac or Linux computer with Python 3.9 or later and OpenSSH. You need an existing noninteractive SSH login to a Linux host running Workforcio and Hermes. Check `docs/console.md` in the archive for the host, profile and Supervisor requirements.
+
+Run these commands from the extracted directory after `npm ci`. Setup lists the agents it finds before you save each host. The second command checks the fleet once. The third starts the local console.
+
+```bash
+npm run console -- --fleet --setup
+npm run console -- --fleet --check
+npm run console -- --fleet
+```
+
+Open [the fleet console](http://127.0.0.1:8792) on the same computer. Select an agent to see its scheduled jobs and recent alerts. Workforcio’s online and offline labels reflect the last saved roster. They cannot confirm message delivery.
+
+[Follow the installation guide](https://agentdoctormd.com/install?utm_source=github&utm_medium=readme&utm_campaign=elixir-releases) to enroll a test agent. [Compare plans](https://agentdoctormd.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=elixir-releases) for automatic recovery, team policies and audit trails.
 
 ## What is in the archive
 
