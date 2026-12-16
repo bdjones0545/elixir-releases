@@ -28,6 +28,8 @@ curl -LO https://github.com/bdjones0545/elixir-releases/releases/download/v0.4.2
 
 ## Verify before you install
 
+To check the Node.js requirement, archive size and checksum together, download the [matching manifest](https://github.com/bdjones0545/elixir-releases/releases/download/v0.4.2-alpha/elixir-v0.4.2-alpha.manifest.json) and use the [Elixir checker](https://github.com/bdjones0545/elixir-check). The checker is a separate Apache 2.0 tool. You can also verify the checksum with the commands below.
+
 Always check the checksum before extracting. Refuse to install on any mismatch.
 
 ```bash
