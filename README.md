@@ -1,5 +1,10 @@
 # Elixir
 
+> **AgentDoctorMD Elixir** — self-hosted recovery + read-only fleet monitoring for AI agents.
+> This repository publishes signed-off release archives, checksums and manifests; Elixir is
+> developed in a private repository. Licence: Fair Core License (FCL-1.0-ALv2) — source-available,
+> converting to Apache-2.0 two years after each release. The [checker](https://github.com/bdjones0545/elixir-check) is Apache-2.0.
+
 Elixir v0.6.0 adds a [read-only fleet console](#monitor-workforcio-and-hermes) for Workforcio and Hermes. Check gateway status, review scheduled jobs and open an agent’s recent alerts from your own machine.
 
 When an agent fails, Elixir’s recovery tools diagnose the incident, check which repairs you allow and verify the result. Fleet mode cannot approve changes or run repairs.
